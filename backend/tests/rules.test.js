@@ -98,3 +98,27 @@ test("Bỏ qua kiểm tra số super-admin với tài khoản không thuộc ph�
   await rules.ensureNotLastSuperAdmin({ status: "locked", roles: [superAdminRole] });
   await rules.ensureNotLastSuperAdmin({ status: "active", roles: [{ code: "member" }] });
 });
+
+test("Middleware trả 400 với JSON sai cú pháp và 409 với email đã tồn tại", () => {
+  const cases = [
+    { error: { type: "entity.parse.failed" }, status: 400, code: "MALFORMED_JSON" },
+    { error: { code: 11000, keyPattern: { email: 1 } }, status: 409, code: "EMAIL_ALREADY_EXISTS" },
+  ];
+
+  for (const { error, status, code } of cases) {
+    let response;
+    const res = {
+      status(value) {
+        assert.equal(value, status);
+        return this;
+      },
+      json(body) {
+        response = body;
+      },
+    };
+
+    http.errorHandler(error, {}, res, () => assert.fail("Lỗi phải được xử lý tại đây"));
+    assert.equal(response.error.code, code);
+    assert.equal(typeof response.error.message, "string");
+  }
+});
