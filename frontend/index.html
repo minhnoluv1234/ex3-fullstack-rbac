@@ -26,6 +26,10 @@
 </head>
 <body>
   <div id="root"></div>
+  <script>
+  window.RBAC_API_BASE =
+    "https://ex3-fullstack-rbac.onrender.com/api/v1";
+  </script>
   <script type="text/babel" data-presets="react">
     const { useState, useEffect, useCallback, useRef } = React;
     // Có thể cấu hình API khi deploy Frontend riêng: window.RBAC_API_BASE trước script này.
