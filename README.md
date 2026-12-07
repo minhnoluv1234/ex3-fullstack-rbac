@@ -23,6 +23,15 @@ Mở `http://localhost:3001/` — server có thể phục vụ sẵn Frontend c�
 
 **Lưu ý:** Tài khoản admin được tạo khi seed với `SEED_ADMIN_EMAIL/PASSWORD` trong `.env`. Muốn thử cả 4 vai trò hoặc chạy Postman, điền thêm `SEED_MANAGER_*`, `SEED_AUDITOR_*`, `SEED_MEMBER_*`, rồi chạy lại seed. Seed không ghi đè tài khoản đã tồn tại.
 
+## Biến môi trường
+
+| Biến | Mục đích |
+| --- | --- |
+| `MONGODB_URI` | Kết nối tới cơ sở dữ liệu dùng cho backend và seed. |
+| `JWT_SECRET` | Khóa ký JWT, tối thiểu 32 ký tự. |
+| `ACCESS_TOKEN_TTL` | Thời hạn token tính bằng giây, mặc định 3600. |
+| `PORT` | Cổng HTTP, mặc định 3001. |
+
 ## Cấu trúc
 
 - `backend/models/`: User, Role, Permission.
