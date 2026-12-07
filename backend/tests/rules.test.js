@@ -16,11 +16,15 @@ const http = loadModule("utils/http.js", (name) => {
   if (name === "mongoose") return { Error: { ValidationError } };
   throw new Error(`Unexpected import ${name}`);
 });
-const rbac = loadModule("utils/rbac.js", (name) => {
-  if (name === "../models/User") return { countDocuments: async () => 2 };
-  if (name === "./http") return http;
-  throw new Error(`Unexpected import ${name}`);
-});
+function loadRbac(countDocuments) {
+  return loadModule("utils/rbac.js", (name) => {
+    if (name === "../models/User") return { countDocuments };
+    if (name === "./http") return http;
+    throw new Error(`Unexpected import ${name}`);
+  });
+}
+
+const rbac = loadRbac(async () => 2);
 
 function checkError(fn, status, code) {
   assert.throws(fn, (error) => error.status === status && error.code === code);
@@ -66,4 +70,31 @@ test("Không thể gán role có quyền vượt thẩm quyền", () => {
 test("Chặn thêm hoặc bớt permission mình không có", () => {
   checkError(()=>rbac.ensurePermissionChangesWithinAuthority(["users:delete"],[],["users:read"]),403,"PRIVILEGE_ESCALATION");
   checkError(()=>rbac.ensurePermissionChangesWithinAuthority([], ["users:delete"],["users:read"]),403,"PRIVILEGE_ESCALATION");
+});
+
+const superAdminRole = { _id: "super-admin-role", code: "super-admin" };
+
+test("Chặn thao tác khi chỉ còn một super-admin hoạt động", async () => {
+  const rules = loadRbac(async (filter) => {
+    assert.deepEqual({ ...filter }, { status: "active", roles: superAdminRole._id });
+    return 1;
+  });
+
+  await assert.rejects(
+    rules.ensureNotLastSuperAdmin({ status: "active", roles: [superAdminRole] }),
+    { status: 409, code: "LAST_SUPER_ADMIN" },
+  );
+});
+
+test("Cho phép thao tác khi có hai super-admin hoạt động", async () => {
+  await rbac.ensureNotLastSuperAdmin({ status: "active", roles: [superAdminRole] });
+});
+
+test("Bỏ qua kiểm tra số super-admin với tài khoản không thuộc phạm vi", async () => {
+  const rules = loadRbac(async () => {
+    assert.fail("Không cần đếm super-admin trong trường hợp này");
+  });
+
+  await rules.ensureNotLastSuperAdmin({ status: "locked", roles: [superAdminRole] });
+  await rules.ensureNotLastSuperAdmin({ status: "active", roles: [{ code: "member" }] });
 });
