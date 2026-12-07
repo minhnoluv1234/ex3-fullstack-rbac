@@ -52,7 +52,7 @@ Gửi `POST /api/v1/auth/tokens` với JSON gồm `grantType` đặt thành `pas
 
 - Bản frontend trong repo đặt sẵn `window.RBAC_API_BASE` trỏ tới API trên Render. Khi triển khai frontend riêng, chỉnh giá trị này thành URL API của backend đang dùng, bao gồm `/api/v1`.
 - Để dùng backend cục bộ, bỏ đoạn gán `window.RBAC_API_BASE` trong `frontend/index.html`. Khi được phục vụ qua Express, frontend gọi `/api/v1` trên cùng origin. Với Live Server ở cổng 5500 hoặc 5501, frontend gọi `http://localhost:3001/api/v1`.
-- Thiết lập `CORS_ORIGINS` theo origin thực tế của Frontend, không thêm `/` ở cuối origin.
+- Đặt `CORS_ORIGINS` thành danh sách origin phân cách bằng dấu phẩy, ví dụ `https://frontend.example.com,http://127.0.0.1:5500`. Nếu trình duyệt báo lỗi CORS, đối chiếu giao thức, host và cổng của frontend với danh sách này.
 - Thiết lập `MONGODB_URI`, `JWT_SECRET` trên host bằng biến môi trường, không commit `.env`.
 - File React CDN cần mạng Internet. Đây là phương án theo đề, không phải frontend production tối ưu.
 
@@ -63,7 +63,9 @@ cd backend
 npm test
 ```
 
-Import Postman collection, chạy thư mục `00 - Chuẩn bị` trước rồi `01 - Test cases T01–T24` theo thứ tự. Thay email/password nếu thay các giá trị seed. Bản collection làm rõ các test độc lập và có những test phụ T13a/b, T15a/b, T17a/b. Một số bài kiểm thử thay đổi dữ liệu (xóa/gỡ role), nên nên chạy trên DB thử nghiệm hoặc seed lại.
+`npm test` chạy các bài kiểm tra logic của backend mà không cần MongoDB. Các bài kiểm tra bao gồm validation, dữ liệu trả về của user và các quy tắc gán quyền.
+
+Import `postman/IT4409_RBAC_T01-T24.postman_collection.json` và đặt biến collection `base_url` thành URL đầy đủ tới API, ví dụ `http://localhost:3001/api/v1`. Sau đó chạy thư mục `00 - Chuẩn bị` trước rồi `01 - Test cases T01–T24` theo thứ tự. Thay email/password nếu thay các giá trị seed. Bản collection làm rõ các test độc lập và có những test phụ T13a/b, T15a/b, T17a/b. Một số bài kiểm thử thay đổi dữ liệu (xóa/gỡ role), nên nên chạy trên DB thử nghiệm hoặc seed lại.
 
 ## Cảnh báo/giới hạn
 
