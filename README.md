@@ -11,7 +11,7 @@ Cần **Node.js >=20**, một MongoDB đang chạy (hoặc MongoDB Atlas), và t
 ```bash
 cd backend
 cp .env.example .env           # Windows: copy .env.example .env
-npm install
+npm ci
 # sửa MONGODB_URI và JWT_SECRET trong .env
 npm run seed
 npm start
