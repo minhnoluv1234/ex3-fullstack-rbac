@@ -44,6 +44,10 @@ Mở `http://localhost:3001/` — server có thể phục vụ sẵn Frontend c�
 - `postman/IT4409_RBAC_T01-T24.postman_collection.json`: bộ request & assertions chưa thực thi.
 - `backend/tests/`: kiểm tra logic thuần (không cần MongoDB).
 
+## Xác thực API
+
+Gửi `POST /api/v1/auth/tokens` với JSON gồm `grantType` đặt thành `password`, `email` và `password`. Dùng `accessToken` trong phản hồi để gửi header `Authorization: Bearer <accessToken>` khi gọi `GET /api/v1/me`. Endpoint này trả hồ sơ và danh sách quyền hiệu lực của tài khoản.
+
 ## Cấu hình triển khai
 
 - Nếu **cùng host** với Backend: Frontend mặc định gọi đường dẫn tương đối `/api/v1`, phù hợp khi phục vụ qua Express; URL frontend là `/`.
