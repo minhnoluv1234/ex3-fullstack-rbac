@@ -8,9 +8,11 @@
 
 Cần **Node.js >=20**, một MongoDB đang chạy (hoặc MongoDB Atlas), và trình duyệt có Internet để tải React/Babel/Axios CDN.
 
+Trong PowerShell, chạy `Copy-Item .env.example .env` sau khi chuyển vào thư mục `backend`. Trong Bash, dùng lệnh `cp` ở dưới.
+
 ```bash
 cd backend
-cp .env.example .env           # Windows: copy .env.example .env
+cp .env.example .env
 npm ci
 # sửa MONGODB_URI và JWT_SECRET trong .env
 npm run seed
