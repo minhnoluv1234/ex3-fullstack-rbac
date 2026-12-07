@@ -50,8 +50,8 @@ Gửi `POST /api/v1/auth/tokens` với JSON gồm `grantType` đặt thành `pas
 
 ## Cấu hình triển khai
 
-- Nếu **cùng host** với Backend: Frontend mặc định gọi đường dẫn tương đối `/api/v1`, phù hợp khi phục vụ qua Express; URL frontend là `/`.
-- Nếu frontend trên **Netlify/GitHub Pages**: thêm thẻ `<script>window.RBAC_API_BASE="https://TEN-BACKEND/api/v1"</script>` trước phần `<script type="text/babel">` trong `frontend/index.html`, hoặc chỉnh hằng `API_BASE`.
+- Bản frontend trong repo đặt sẵn `window.RBAC_API_BASE` trỏ tới API trên Render. Khi triển khai frontend riêng, chỉnh giá trị này thành URL API của backend đang dùng, bao gồm `/api/v1`.
+- Để dùng backend cục bộ, bỏ đoạn gán `window.RBAC_API_BASE` trong `frontend/index.html`. Khi được phục vụ qua Express, frontend gọi `/api/v1` trên cùng origin. Với Live Server ở cổng 5500 hoặc 5501, frontend gọi `http://localhost:3001/api/v1`.
 - Thiết lập `CORS_ORIGINS` theo origin thực tế của Frontend, không thêm `/` ở cuối origin.
 - Thiết lập `MONGODB_URI`, `JWT_SECRET` trên host bằng biến môi trường, không commit `.env`.
 - File React CDN cần mạng Internet. Đây là phương án theo đề, không phải frontend production tối ưu.
